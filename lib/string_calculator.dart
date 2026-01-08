@@ -12,7 +12,11 @@ class StringCalculator {
       numbers = numbers.substring(delimiterEndIndex + 1);
     }
 
-    final values = numbers.split(delimiterPattern).map(int.parse).toList();
+    final values = numbers
+        .split(delimiterPattern)
+        .map(int.parse)
+        .where((v) => v <= 1000) // <--- ignore numbers > 1000
+        .toList();
 
     final negatives = values.where((v) => v < 0).toList();
     if (negatives.isNotEmpty) {
