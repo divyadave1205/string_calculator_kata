@@ -54,4 +54,13 @@ void main() {
     final calculator = StringCalculator();
     expect(calculator.add('//[**][%%]\n1**2%%3'), 6);
   });
+  test('GetCalledCount tracks number of Add() calls', () {
+    final calculator = StringCalculator();
+    expect(calculator.getCalledCount(), 0);
+
+    calculator.add('1,2');
+    calculator.add('3');
+
+    expect(calculator.getCalledCount(), 2);
+  });
 }
