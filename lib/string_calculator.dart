@@ -12,7 +12,14 @@ class StringCalculator {
       numbers = numbers.substring(delimiterEndIndex + 1);
     }
 
-    final parts = numbers.split(delimiterPattern);
-    return parts.map(int.parse).reduce((sum, value) => sum + value);
+    final values = numbers.split(delimiterPattern).map(int.parse).toList();
+
+    for (final value in values) {
+      if (value < 0) {
+        throw Exception('negatives not allowed');
+      }
+    }
+
+    return values.reduce((sum, value) => sum + value);
   }
 }
