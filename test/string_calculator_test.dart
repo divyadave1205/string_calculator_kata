@@ -38,8 +38,16 @@ void main() {
       throwsA(predicate((e) => e.toString().contains('-2,-3'))),
     );
   });
+  test('Numbers greater than 1000 are ignored', () {
+    final calculator = StringCalculator();
+    expect(calculator.add('2,1001'), 2);
+  });
   test('Delimiter of any length can be defined', () {
     final calculator = StringCalculator();
     expect(calculator.add('//[***]\n1***2***3'), 6);
+  });
+  test('Multiple delimiters are supported', () {
+    final calculator = StringCalculator();
+    expect(calculator.add('//[*][%]\n1*2%3'), 6);
   });
 }
