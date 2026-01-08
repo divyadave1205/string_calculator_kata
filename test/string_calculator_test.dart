@@ -63,4 +63,20 @@ void main() {
 
     expect(calculator.getCalledCount(), 2);
   });
+  test('AddOccurred event is triggered after Add()', () {
+    final calculator = StringCalculator();
+    String? capturedInput;
+    int? capturedResult;
+
+    calculator.addOccurred = (input, result) {
+      capturedInput = input;
+      capturedResult = result;
+    };
+
+    calculator.add('1,2');
+
+    expect(capturedInput, '1,2');
+    expect(capturedResult, 3);
+  });
+
 }

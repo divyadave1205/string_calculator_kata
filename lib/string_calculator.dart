@@ -1,8 +1,14 @@
 class StringCalculator {
   int _callCount = 0;
+
+  void Function(String input, int result)? addOccurred;
+
   int add(String numbers) {
-   _callCount++;
-    if (numbers.isEmpty) return 0;
+    _callCount++;
+    if (numbers.isEmpty) {
+      addOccurred?.call(numbers, 0);
+      return 0;
+    }
 
     RegExp delimiterPattern = RegExp('[,\n]');
     if (numbers.startsWith('//')) {
@@ -34,9 +40,10 @@ class StringCalculator {
       throw Exception('negatives not allowed: ${negatives.join(',')}');
     }
 
-    return values.reduce((sum, value) => sum + value);
+    final result = values.reduce((sum, value) => sum + value);
+    addOccurred?.call(numbers, result);
+    return result;
   }
 
   int getCalledCount() => _callCount;
-  
 }
