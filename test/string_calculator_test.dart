@@ -38,4 +38,8 @@ void main() {
       throwsA(predicate((e) => e.toString().contains('-2,-3'))),
     );
   });
+  test('Delimiter of any length can be defined', () {
+    final calculator = StringCalculator();
+    expect(calculator.add('//[***]\n1***2***3'), 6);
+  });
 }

@@ -3,19 +3,25 @@ class StringCalculator {
     if (numbers.isEmpty) {
       return 0;
     }
-   var delimiterPattern = RegExp('[,\n]');
+   RegExp delimiterPattern = RegExp('[,\n]');
 
     if (numbers.startsWith('//')) {
       final delimiterEndIndex = numbers.indexOf('\n');
-      final delimiter = numbers.substring(2, delimiterEndIndex);
-      delimiterPattern = RegExp(RegExp.escape(delimiter));
+      String delimiterPart = numbers.substring(2, delimiterEndIndex);
+
+      // Check if custom delimiter is wrapped in []
+      if (delimiterPart.startsWith('[') && delimiterPart.endsWith(']')) {
+        delimiterPart = delimiterPart.substring(1, delimiterPart.length - 1);
+      }
+
+      delimiterPattern = RegExp(RegExp.escape(delimiterPart));
       numbers = numbers.substring(delimiterEndIndex + 1);
     }
 
     final values = numbers
         .split(delimiterPattern)
         .map(int.parse)
-        .where((v) => v <= 1000) // <--- ignore numbers > 1000
+        .where((v) => v <= 1000)
         .toList();
 
     final negatives = values.where((v) => v < 0).toList();
