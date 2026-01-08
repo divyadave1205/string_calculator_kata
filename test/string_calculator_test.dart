@@ -50,4 +50,8 @@ void main() {
     final calculator = StringCalculator();
     expect(calculator.add('//[*][%]\n1*2%3'), 6);
   });
+  test('Multiple delimiters with length longer than one char', () {
+    final calculator = StringCalculator();
+    expect(calculator.add('//[**][%%]\n1**2%%3'), 6);
+  });
 }
