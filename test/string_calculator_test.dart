@@ -30,4 +30,12 @@ void main() {
     final calculator = StringCalculator();
     expect(() => calculator.add('1,-2'), throwsException);
   });
+  test('Exception shows all negative numbers', () {
+    final calculator = StringCalculator();
+
+    expect(
+      () => calculator.add('1,-2,-3'),
+      throwsA(predicate((e) => e.toString().contains('-2,-3'))),
+    );
+  });
 }

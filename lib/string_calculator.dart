@@ -14,10 +14,9 @@ class StringCalculator {
 
     final values = numbers.split(delimiterPattern).map(int.parse).toList();
 
-    for (final value in values) {
-      if (value < 0) {
-        throw Exception('negatives not allowed');
-      }
+    final negatives = values.where((v) => v < 0).toList();
+    if (negatives.isNotEmpty) {
+      throw Exception('negatives not allowed: ${negatives.join(',')}');
     }
 
     return values.reduce((sum, value) => sum + value);
