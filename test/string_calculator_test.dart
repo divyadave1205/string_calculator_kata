@@ -10,4 +10,8 @@ void main() {
     final calculator = StringCalculator();
     expect(calculator.add('1'), 1);
   });
+  test('Two numbers separated by comma return sum', () {
+    final calculator = StringCalculator();
+    expect(calculator.add('1,2'), 3);
+  });
 }
